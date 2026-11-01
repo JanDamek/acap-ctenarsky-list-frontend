@@ -22,7 +22,7 @@ export default function BookForm() {
     e.preventDefault();
     try {
       const book = id ? await api.bookUpdate({ ...clean(form), id }) : await api.bookCreate(clean(form));
-      navigate(`/book/${book.id ?? id}`);
+      navigate(`/kniha/${book.id ?? id}`);
     } catch (err) {
       setError(err);
     }

@@ -15,9 +15,9 @@ export default function App() {
       <Container>
         <Routes>
           <Route path="/" element={<BookList />} />
-          <Route path="/book/new" element={<BookForm />} />
-          <Route path="/book/:id" element={<BookDetail />} />
-          <Route path="/book/:id/edit" element={<BookForm />} />
+          <Route path="/kniha/new" element={<BookForm />} />
+          <Route path="/kniha/:id" element={<BookDetail />} />
+          <Route path="/kniha/:id/edit" element={<BookForm />} />
           <Route path="*" element={<p>Stránka neexistuje.</p>} />
         </Routes>
       </Container>

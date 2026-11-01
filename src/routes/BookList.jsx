@@ -21,14 +21,14 @@ export default function BookList() {
             {Object.entries(STATES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </Form.Select>
         </Col>
-        <Col xs="auto"><Button as={Link} to="/book/new">Přidat knihu</Button></Col>
+        <Col xs="auto"><Button as={Link} to="/kniha/new">Přidat knihu</Button></Col>
       </Row>
       <Async status={status} error={error}>
         {data?.itemList.length === 0 && <p className="text-muted">Zatím tu nejsou žádné knihy.</p>}
         <Row xs={1} md={2} lg={3} className="g-3">
           {data?.itemList.map((book) => (
             <Col key={book.id}>
-              <Card as={Link} to={`/book/${book.id}`} className="h-100 text-decoration-none">
+              <Card as={Link} to={`/kniha/${book.id}`} className="h-100 text-decoration-none">
                 <Card.Body>
                   <Card.Title>{book.nazev}</Card.Title>
                   <Card.Subtitle className="mb-2 text-muted">{book.autor}</Card.Subtitle>

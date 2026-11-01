@@ -36,7 +36,7 @@ export default function BookDetail() {
               <span className="text-warning">{stars(book.prumerneHodnoceni)}</span>
             </div>
             <div>
-              <Button as={Link} to={`/book/${id}/edit`} variant="outline-primary" className="me-2">Upravit</Button>
+              <Button as={Link} to={`/kniha/${id}/edit`} variant="outline-primary" className="me-2">Upravit</Button>
               <Button variant="outline-danger" onClick={removeBook}>Smazat</Button>
             </div>
           </div>
