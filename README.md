@@ -1,0 +1,8 @@
+# Čtenářský list – frontend (ACAP Úkol 4)
+
+React 19 SPA (Vite, react-bootstrap, react-router). Talks to the backend commands `book/*` and `entry/*` (see backend repo `acap-ctenarsky-list-backend`).
+
+Dev: `npm install && npm run dev` (proxies `/book`, `/entry` to `localhost:3000`). Build: `npm run build`.
+
+Routes: `/` book list (state filter) · `/book/new` · `/book/:id` detail with entries · `/book/:id/edit`.
+Components: `App` → `BookList` | `BookDetail` (+ `EntryModal`) | `BookForm`; shared `Async`, `useAsync`, `api.js`.

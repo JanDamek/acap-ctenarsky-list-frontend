@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ctenarsky-list-frontend, namespace: architektura-cloudovych-aplikaci}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: ctenarsky-list-frontend}}
+  template:
+    metadata: {labels: {app: ctenarsky-list-frontend}}
+    spec:
+      containers:
+        - name: frontend
+          image: registry.damek-soft.eu/jandamek/ctenarsky-list-frontend:latest
+          imagePullPolicy: Always
+          ports: [{containerPort: 8080}]
+          resources: {requests: {cpu: 20m, memory: 32Mi}, limits: {cpu: 200m, memory: 128Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: ctenarsky-list-frontend, namespace: architektura-cloudovych-aplikaci}
+spec:
+  selector: {app: ctenarsky-list-frontend}
+  ports: [{port: 80, targetPort: 8080}]
