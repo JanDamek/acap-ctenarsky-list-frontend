@@ -1,6 +1,8 @@
 import { useCallback, useState } from "react";
-import { Badge, Button, ListGroup } from "react-bootstrap";
+import { Alert, Badge, Button, ListGroup } from "react-bootstrap";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import BookCover from "../components/BookCover.jsx";
+import { describeError, isNotFound } from "../errors.js";
 import { api } from "../api.js";
 import Async from "../components/Async.jsx";
 import EntryModal from "../components/EntryModal.jsx";
@@ -13,27 +15,44 @@ export default function BookDetail() {
   const loader = useCallback(() => api.bookGet(id), [id]);
   const { status, data: book, error, reload } = useAsync(loader);
   const [modal, setModal] = useState(null);
+  const [actionError, setActionError] = useState(null);
 
-  const removeBook = async () => {
+  const attempt = async (action) => {
+    setActionError(null);
+    try {
+      await action();
+    } catch (err) {
+      setActionError(err);
+      if (isNotFound(err)) reload();
+    }
+  };
+  const removeBook = () => attempt(async () => {
     if (!confirm("Opravdu smazat knihu i se všemi zápisy?")) return;
     await api.bookDelete(id);
     navigate("/");
-  };
-  const removeEntry = async (entryId) => {
+  });
+  const removeEntry = (entryId) => attempt(async () => {
     await api.entryDelete(entryId);
     reload();
-  };
+  });
+
+  if (status === "error" && isNotFound(error)) {
+    return <Alert variant="warning">Kniha nenalezena. <Link to="/">Zpět na seznam knih</Link></Alert>;
+  }
 
   return (
-    <Async status={status} error={error}>
+    <Async status={status} error={error} onRetry={reload}>
       {book && (
         <>
+          {actionError && <Alert variant="danger">{describeError(actionError)}</Alert>}
           <div className="d-flex justify-content-between align-items-start mb-3">
-            <div>
+            <BookCover book={book} height={160} />
+            <div className="flex-grow-1 mx-3">
               <h1 className="h3 m-0">{book.nazev}</h1>
               <div className="text-muted">{book.autor}{book.rok && `, ${book.rok}`}{book.isbn && ` · ISBN ${book.isbn}`}</div>
               <Badge bg="secondary" className="me-2">{STATES[book.stav]}</Badge>
               <span className="text-warning">{stars(book.prumerneHodnoceni)}</span>
+              {book.pocetZapisu > 0 && <small className="text-muted ms-2">ze {book.pocetZapisu} zápisů</small>}
             </div>
             <div>
               <Button as={Link} to={`/kniha/${id}/edit`} variant="outline-primary" className="me-2">Upravit</Button>
@@ -46,7 +65,7 @@ export default function BookDetail() {
             <Button size="sm" onClick={() => setModal({})}>Přidat zápis</Button>
           </div>
           <ListGroup>
-            {book.zapisy.length === 0 && <ListGroup.Item className="text-muted">Zatím žádné zápisy.</ListGroup.Item>}
+            {book.zapisy.length === 0 && <ListGroup.Item className="text-muted">Zatím žádný zápis, přidejte první.</ListGroup.Item>}
             {book.zapisy.map((entry) => (
               <ListGroup.Item key={entry.id} className="d-flex justify-content-between">
                 <div>
@@ -60,7 +79,7 @@ export default function BookDetail() {
               </ListGroup.Item>
             ))}
           </ListGroup>
-          {modal && <EntryModal knihaId={id} entry={modal.entry} onClose={() => setModal(null)} onSaved={() => { setModal(null); reload(); }} />}
+          {modal && <EntryModal knihaId={id} entry={modal.entry} onClose={() => setModal(null)} onSaved={() => { setModal(null); reload(); }} onGone={() => navigate("/")} />}
         </>
       )}
     </Async>

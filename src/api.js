@@ -4,6 +4,8 @@ async function call(method, command, dtoIn = {}) {
     method,
     headers: method === "POST" ? { "Content-Type": "application/json" } : undefined,
     body: method === "POST" ? JSON.stringify(dtoIn) : undefined,
+  }).catch(() => {
+    throw Object.assign(new Error("Server is not reachable."), { code: "networkError" });
   });
   const dtoOut = await response.json().catch(() => ({ uuAppErrorMap: {} }));
   if (!response.ok) {
@@ -16,6 +18,7 @@ async function call(method, command, dtoIn = {}) {
 export const api = {
   bookList: (stav) => call("GET", "book/list", stav ? { stav } : {}),
   bookGet: (id) => call("GET", "book/get", { id }),
+  bookLookupIsbn: (isbn) => call("GET", "book/lookupIsbn", { isbn }),
   bookCreate: (dtoIn) => call("POST", "book/create", dtoIn),
   bookUpdate: (dtoIn) => call("POST", "book/update", dtoIn),
   bookDelete: (id) => call("POST", "book/delete", { id }),

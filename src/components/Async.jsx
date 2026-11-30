@@ -1,7 +1,15 @@
-import { Alert, Spinner } from "react-bootstrap";
+import { Alert, Button, Spinner } from "react-bootstrap";
+import { describeError } from "../errors.js";
 
-export default function Async({ status, error, children }) {
+export default function Async({ status, error, onRetry, children }) {
   if (status === "pending") return <Spinner animation="border" role="status" />;
-  if (status === "error") return <Alert variant="danger">Chyba: {error.message} ({error.code})</Alert>;
+  if (status === "error") {
+    return (
+      <Alert variant="danger">
+        {describeError(error)}
+        {onRetry && <Button variant="link" className="p-0 ms-2 align-baseline" onClick={onRetry}>Načíst znovu</Button>}
+      </Alert>
+    );
+  }
   return children;
 }

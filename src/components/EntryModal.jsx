@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { Alert, Button, Form, Modal } from "react-bootstrap";
 import { api } from "../api.js";
+import { describeError, errorKey } from "../errors.js";
 
-export default function EntryModal({ knihaId, entry, onClose, onSaved }) {
+const GONE_REDIRECT_MS = 2500;
+
+export default function EntryModal({ knihaId, entry, onClose, onSaved, onGone }) {
   const [form, setForm] = useState({ hodnoceni: entry?.hodnoceni ?? 5, datum: entry?.datum ?? "", poznamka: entry?.poznamka ?? "" });
   const [error, setError] = useState(null);
 
@@ -14,6 +17,7 @@ export default function EntryModal({ knihaId, entry, onClose, onSaved }) {
       onSaved();
     } catch (err) {
       setError(err);
+      if (errorKey(err) === "bookNotFound") setTimeout(onGone, GONE_REDIRECT_MS);
     }
   };
 
@@ -22,7 +26,7 @@ export default function EntryModal({ knihaId, entry, onClose, onSaved }) {
       <Form onSubmit={submit}>
         <Modal.Header closeButton><Modal.Title>{entry ? "Upravit zápis" : "Nový zápis"}</Modal.Title></Modal.Header>
         <Modal.Body>
-          {error && <Alert variant="danger">{error.message} ({error.code})</Alert>}
+          {error && <Alert variant="danger">{describeError(error)}</Alert>}
           <Form.Group className="mb-3">
             <Form.Label>Hodnocení *</Form.Label>
             <Form.Select value={form.hodnoceni} onChange={(e) => setForm({ ...form, hodnoceni: e.target.value })}>
