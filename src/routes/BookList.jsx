@@ -1,33 +1,49 @@
-import { useCallback, useState } from "react";
-import { Badge, Button, Card, Col, Form, Row } from "react-bootstrap";
+import { useMemo, useState } from "react";
+import { Badge, Button, Card, Col, Form, Row, ToggleButton, ButtonGroup } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { api } from "../api.js";
 import Async from "../components/Async.jsx";
 import BookCover from "../components/BookCover.jsx";
-import { STATES, stars } from "../constants.js";
+import { SORTS, STATES, sortBooks, stars } from "../constants.js";
 import { useAsync } from "../useAsync.js";
 
+const ALL = "";
+
 export default function BookList() {
-  const [stav, setStav] = useState("");
-  const loader = useCallback(() => api.bookList(stav), [stav]);
-  const { status, data, error, reload } = useAsync(loader);
+  const [stav, setStav] = useState(ALL);
+  const [sortKey, setSortKey] = useState("newest");
+  const { status, data, error, reload } = useAsync(api.bookList);
+  const books = data?.itemList ?? [];
+  const counts = useMemo(() => Object.fromEntries(Object.keys(STATES).map((key) => [key, books.filter((b) => b.stav === key).length])), [books]);
+  const visible = useMemo(() => sortBooks(books.filter((b) => !stav || b.stav === stav), sortKey), [books, stav, sortKey]);
+  const filters = [[ALL, "Vše", books.length], ...Object.entries(STATES).map(([key, label]) => [key, label, counts[key]])];
 
   return (
     <>
       <Row className="mb-3 align-items-center">
         <Col><h1 className="h3 m-0">Moje knihy</h1></Col>
-        <Col xs="auto">
-          <Form.Select value={stav} onChange={(e) => setStav(e.target.value)} aria-label="Filtr podle stavu">
-            <option value="">Všechny stavy</option>
-            {Object.entries(STATES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-          </Form.Select>
-        </Col>
         <Col xs="auto"><Button as={Link} to="/kniha/new">Přidat knihu</Button></Col>
       </Row>
+      <Row className="mb-3 g-2 align-items-center">
+        <Col xs="12" md>
+          <ButtonGroup aria-label="Filtr podle stavu" className="flex-wrap">
+            {filters.map(([key, label, count]) => (
+              <ToggleButton key={key || "all"} id={`filter-${key || "all"}`} type="radio" variant="outline-primary" name="stav" value={key} checked={stav === key} onChange={() => setStav(key)}>
+                {label} <Badge bg={stav === key ? "light" : "secondary"} text={stav === key ? "dark" : undefined}>{count}</Badge>
+              </ToggleButton>
+            ))}
+          </ButtonGroup>
+        </Col>
+        <Col xs="12" md="auto">
+          <Form.Select value={sortKey} onChange={(e) => setSortKey(e.target.value)} aria-label="Řazení knih">
+            {Object.entries(SORTS).map(([key, { label }]) => <option key={key} value={key}>Řadit: {label}</option>)}
+          </Form.Select>
+        </Col>
+      </Row>
       <Async status={status} error={error} onRetry={reload}>
-        {data?.itemList.length === 0 && <p className="text-muted">{stav ? "Žádná kniha v tomto stavu." : "Zatím tu nejsou žádné knihy."}</p>}
+        {visible.length === 0 && <p className="text-muted">{books.length ? "Žádná kniha v tomto stavu." : "Zatím tu nejsou žádné knihy."}</p>}
         <Row xs={1} md={2} lg={3} className="g-3">
-          {data?.itemList.map((book) => (
+          {visible.map((book) => (
             <Col key={book.id}>
               <Card as={Link} to={`/kniha/${book.id}`} className="h-100 text-decoration-none">
                 <Card.Body className="d-flex gap-3">

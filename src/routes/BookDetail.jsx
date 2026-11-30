@@ -70,7 +70,9 @@ export default function BookDetail() {
               <ListGroup.Item key={entry.id} className="d-flex justify-content-between">
                 <div>
                   <span className="text-warning">{stars(entry.hodnoceni)}</span> <small className="text-muted">{entry.datum}</small>
-                  <div>{entry.poznamka}</div>
+                  {entry.poznamka
+                    ? <div style={{ whiteSpace: "pre-wrap" }}><strong>Poznámka:</strong> {entry.poznamka}</div>
+                    : <div className="text-muted"><em>Bez poznámky</em></div>}
                 </div>
                 <div>
                   <Button size="sm" variant="link" onClick={() => setModal({ entry })}>Upravit</Button>

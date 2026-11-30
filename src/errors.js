@@ -1,8 +1,8 @@
 const MESSAGES = {
   bookNotFound: "Kniha už neexistuje.",
   entryNotFound: "Zápis už neexistuje.",
-  isbnNotFound: "Kniha podle ISBN nenalezena, vyplňte ručně.",
-  isbnServiceUnavailable: "Služba pro načtení ISBN není dostupná, vyplňte ručně.",
+  isbnNotFound: "Knihu se zadaným ISBN se nepodařilo najít v žádném katalogu, vyplňte údaje ručně.",
+  isbnServiceUnavailable: "Katalogy knih jsou teď nedostupné (například vyčerpaný limit dotazů), zkuste to později nebo vyplňte údaje ručně.",
   invalidDtoIn: "Formulář obsahuje neplatné údaje.",
   networkError: "Server není dostupný, zkuste to znovu.",
   unexpectedError: "Došlo k neočekávané chybě.",
