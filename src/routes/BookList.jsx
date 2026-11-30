@@ -4,7 +4,7 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { api } from "../api.js";
 import Async from "../components/Async.jsx";
 import BookCover from "../components/BookCover.jsx";
-import { SORTS, STATES, sortBooks, stars } from "../constants.js";
+import { GENRES, SORTS, STATES, sortBooks, stars } from "../constants.js";
 import { useAsync } from "../useAsync.js";
 
 const ALL = "";
@@ -13,6 +13,7 @@ export default function BookList() {
   const [params, setParams] = useSearchParams();
   const { search } = useLocation();
   const stav = params.get("stav") ?? ALL;
+  const zanr = GENRES[params.get("zanr")] ? params.get("zanr") : ALL;
   const sortKey = SORTS[params.get("sort")] ? params.get("sort") : "newest";
   const updateParam = (name, value, fallback) => setParams((prev) => {
     const next = new URLSearchParams(prev);
@@ -20,12 +21,15 @@ export default function BookList() {
     return next;
   }, { replace: true });
   const setStav = (value) => updateParam("stav", value, ALL);
+  const setZanr = (value) => updateParam("zanr", value, ALL);
   const setSortKey = (value) => updateParam("sort", value, "newest");
   const { status, data, error, reload } = useAsync(api.bookList);
   const books = data?.itemList ?? [];
-  const counts = useMemo(() => Object.fromEntries(Object.keys(STATES).map((key) => [key, books.filter((b) => b.stav === key).length])), [books]);
-  const visible = useMemo(() => sortBooks(books.filter((b) => !stav || b.stav === stav), sortKey), [books, stav, sortKey]);
-  const filters = [[ALL, "Vše", books.length], ...Object.entries(STATES).map(([key, label]) => [key, label, counts[key]])];
+  const inGenre = (book) => !zanr || book.zanr === zanr;
+  const counts = useMemo(() => Object.fromEntries(Object.keys(STATES).map((key) => [key, books.filter((b) => b.stav === key && inGenre(b)).length])), [books, zanr]);
+  const genreCounts = useMemo(() => Object.fromEntries(Object.keys(GENRES).map((key) => [key, books.filter((b) => b.zanr === key && (!stav || b.stav === stav)).length])), [books, stav]);
+  const visible = useMemo(() => sortBooks(books.filter((b) => (!stav || b.stav === stav) && inGenre(b)), sortKey), [books, stav, zanr, sortKey]);
+  const filters = [[ALL, "Vše", books.filter(inGenre).length], ...Object.entries(STATES).map(([key, label]) => [key, label, counts[key]])];
 
   return (
     <>
@@ -44,13 +48,19 @@ export default function BookList() {
           </ButtonGroup>
         </Col>
         <Col xs="12" md="auto">
+          <Form.Select value={zanr} onChange={(e) => setZanr(e.target.value)} aria-label="Filtr podle žánru">
+            <option value={ALL}>Žánr: všechny</option>
+            {Object.entries(GENRES).filter(([key]) => genreCounts[key] > 0 || key === zanr).map(([key, label]) => <option key={key} value={key}>{label} ({genreCounts[key]})</option>)}
+          </Form.Select>
+        </Col>
+        <Col xs="12" md="auto">
           <Form.Select value={sortKey} onChange={(e) => setSortKey(e.target.value)} aria-label="Řazení knih">
             {Object.entries(SORTS).map(([key, { label }]) => <option key={key} value={key}>Řadit: {label}</option>)}
           </Form.Select>
         </Col>
       </Row>
       <Async status={status} error={error} onRetry={reload}>
-        {visible.length === 0 && <p className="text-muted">{books.length ? "Žádná kniha v tomto stavu." : "Zatím tu nejsou žádné knihy."}</p>}
+        {visible.length === 0 && <p className="text-muted">{books.length ? "Žádná kniha neodpovídá zvoleným filtrům." : "Zatím tu nejsou žádné knihy."}</p>}
         <Row xs={1} md={2} lg={3} className="g-3">
           {visible.map((book) => (
             <Col key={book.id}>
@@ -61,6 +71,7 @@ export default function BookList() {
                   <Card.Title>{book.nazev}</Card.Title>
                   <Card.Subtitle className="mb-2 text-muted">{book.autor}</Card.Subtitle>
                   <Badge bg="secondary" className="me-2">{STATES[book.stav]}</Badge>
+                  {book.zanr && <Badge bg="info" text="dark" className="me-2">{GENRES[book.zanr]}</Badge>}
                   <span className="text-warning">{stars(book.prumerneHodnoceni)}</span>
                   <small className="text-muted ms-2">({book.pocetZapisu} zápisů)</small>
                   </div>

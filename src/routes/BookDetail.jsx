@@ -6,7 +6,7 @@ import { describeError, isNotFound } from "../errors.js";
 import { api } from "../api.js";
 import Async from "../components/Async.jsx";
 import EntryModal from "../components/EntryModal.jsx";
-import { STATES, stars } from "../constants.js";
+import { GENRES, STATES, stars } from "../constants.js";
 import { useAsync } from "../useAsync.js";
 
 export default function BookDetail() {
@@ -53,6 +53,7 @@ export default function BookDetail() {
               <h1 className="h3 m-0">{book.nazev}</h1>
               <div className="text-muted">{book.autor}{book.rok && `, ${book.rok}`}{book.isbn && ` · ISBN ${book.isbn}`}</div>
               <Badge bg="secondary" className="me-2">{STATES[book.stav]}</Badge>
+              {book.zanr && <Badge bg="info" text="dark" className="me-2">{GENRES[book.zanr]}</Badge>}
               <span className="text-warning">{stars(book.prumerneHodnoceni)}</span>
               {book.pocetZapisu > 0 && <small className="text-muted ms-2">ze {book.pocetZapisu} zápisů</small>}
             </div>

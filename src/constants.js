@@ -1,4 +1,9 @@
 export const STATES = { chci_precist: "Chci přečíst", rozecteno: "Čtu", precteno: "Přečteno" };
+export const GENRES = {
+  beletrie: "Beletrie", fantasy: "Fantasy", scifi: "Sci-fi", detektivka: "Detektivka", thriller: "Thriller", horor: "Horor",
+  romance: "Romance", historicky: "Historický román", biografie: "Biografie", naucna: "Naučná", pro_deti: "Pro děti",
+  poezie: "Poezie", humor: "Humor", jine: "Jiné",
+};
 export const stars = (n) => (n == null ? "–" : "★".repeat(Math.round(n)) + "☆".repeat(5 - Math.round(n)));
 
 const byText = (key) => (a, b) => (a[key] ?? "").localeCompare(b[key] ?? "", "cs");

@@ -3,10 +3,10 @@ import { Alert, Button, Form, InputGroup } from "react-bootstrap";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../api.js";
 import { describeError } from "../errors.js";
-import { STATES } from "../constants.js";
+import { GENRES, STATES } from "../constants.js";
 
-const EMPTY = { nazev: "", autor: "", isbn: "", rok: "", popis: "", obalkaUrl: "", stav: "chci_precist" };
-const OPTIONAL_KEYS = ["isbn", "rok", "popis", "obalkaUrl"];
+const EMPTY = { nazev: "", autor: "", isbn: "", rok: "", popis: "", obalkaUrl: "", stav: "chci_precist", zanr: "" };
+const OPTIONAL_KEYS = ["isbn", "rok", "popis", "obalkaUrl", "zanr"];
 const LOOKUP_KEYS = ["nazev", "autor", "rok", "popis", "obalkaUrl"];
 
 const toDtoIn = (form, isEdit) => Object.fromEntries(
@@ -69,6 +69,13 @@ export default function BookForm() {
         <Form.Label>Stav</Form.Label>
         <Form.Select value={form.stav} onChange={set("stav")}>
           {Object.entries(STATES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+        </Form.Select>
+      </Form.Group>
+      <Form.Group className="mb-3" controlId="book-zanr">
+        <Form.Label>Žánr</Form.Label>
+        <Form.Select value={form.zanr} onChange={set("zanr")}>
+          <option value="">Neuvedeno</option>
+          {Object.entries(GENRES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </Form.Select>
       </Form.Group>
       <Button type="submit" className="me-2">Uložit</Button>

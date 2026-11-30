@@ -11,7 +11,7 @@ const MESSAGES = {
 
 const FIELD_LABELS = {
   nazev: "Název", autor: "Autor", isbn: "ISBN", rok: "Rok vydání", popis: "Popis", obalkaUrl: "Odkaz na obálku",
-  stav: "Stav", hodnoceni: "Hodnocení", datum: "Datum (YYYY-MM-DD, existující datum)", poznamka: "Poznámka", id: "Identifikátor", knihaId: "Kniha",
+  stav: "Stav", zanr: "Žánr", hodnoceni: "Hodnocení", datum: "Datum (existující datum, ne v budoucnosti)", poznamka: "Poznámka", id: "Identifikátor", knihaId: "Kniha",
 };
 
 const invalidFields = (params = {}) =>

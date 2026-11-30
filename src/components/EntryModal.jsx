@@ -33,7 +33,7 @@ export default function EntryModal({ knihaId, entry, onClose, onSaved, onGone })
               {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{"★".repeat(n)} ({n})</option>)}
             </Form.Select>
           </Form.Group>
-          <Form.Group className="mb-3" controlId="entry-datum"><Form.Label>Datum</Form.Label><Form.Control type="date" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></Form.Group>
+          <Form.Group className="mb-3" controlId="entry-datum"><Form.Label>Datum</Form.Label><Form.Control type="date" max={new Date().toLocaleDateString("sv-SE")} value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></Form.Group>
           <Form.Group controlId="entry-poznamka"><Form.Label>Poznámka</Form.Label><Form.Control as="textarea" rows={3} value={form.poznamka} onChange={(e) => setForm({ ...form, poznamka: e.target.value })} /></Form.Group>
         </Modal.Body>
         <Modal.Footer>
