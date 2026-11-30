@@ -53,19 +53,19 @@ export default function BookForm() {
       <h1 className="h3">{id ? "Upravit knihu" : "Přidat knihu"}</h1>
       {error && <Alert variant="danger">{describeError(error)}</Alert>}
       {lookupMessage && <Alert variant="success">{lookupMessage}</Alert>}
-      <Form.Group className="mb-3">
+      <Form.Group className="mb-3" controlId="book-isbn">
         <Form.Label>ISBN</Form.Label>
         <InputGroup>
           <Form.Control value={form.isbn} onChange={set("isbn")} />
           <Button variant="outline-secondary" disabled={!form.isbn.trim()} onClick={lookup}>Načíst podle ISBN</Button>
         </InputGroup>
       </Form.Group>
-      <Form.Group className="mb-3"><Form.Label>Název *</Form.Label><Form.Control required value={form.nazev} onChange={set("nazev")} /></Form.Group>
-      <Form.Group className="mb-3"><Form.Label>Autor *</Form.Label><Form.Control required value={form.autor} onChange={set("autor")} /></Form.Group>
-      <Form.Group className="mb-3"><Form.Label>Rok vydání</Form.Label><Form.Control type="number" value={form.rok} onChange={set("rok")} /></Form.Group>
-      <Form.Group className="mb-3"><Form.Label>Popis</Form.Label><Form.Control as="textarea" rows={3} value={form.popis} onChange={set("popis")} /></Form.Group>
-      <Form.Group className="mb-3"><Form.Label>Odkaz na obálku</Form.Label><Form.Control type="url" value={form.obalkaUrl} onChange={set("obalkaUrl")} /></Form.Group>
-      <Form.Group className="mb-3">
+      <Form.Group className="mb-3" controlId="book-nazev"><Form.Label>Název *</Form.Label><Form.Control required value={form.nazev} onChange={set("nazev")} /></Form.Group>
+      <Form.Group className="mb-3" controlId="book-autor"><Form.Label>Autor *</Form.Label><Form.Control required value={form.autor} onChange={set("autor")} /></Form.Group>
+      <Form.Group className="mb-3" controlId="book-rok"><Form.Label>Rok vydání</Form.Label><Form.Control type="number" value={form.rok} onChange={set("rok")} /></Form.Group>
+      <Form.Group className="mb-3" controlId="book-popis"><Form.Label>Popis</Form.Label><Form.Control as="textarea" rows={3} value={form.popis} onChange={set("popis")} /></Form.Group>
+      <Form.Group className="mb-3" controlId="book-obalkaUrl"><Form.Label>Odkaz na obálku</Form.Label><Form.Control type="url" value={form.obalkaUrl} onChange={set("obalkaUrl")} /></Form.Group>
+      <Form.Group className="mb-3" controlId="book-stav">
         <Form.Label>Stav</Form.Label>
         <Form.Select value={form.stav} onChange={set("stav")}>
           {Object.entries(STATES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}

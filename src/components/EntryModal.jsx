@@ -27,14 +27,14 @@ export default function EntryModal({ knihaId, entry, onClose, onSaved, onGone })
         <Modal.Header closeButton><Modal.Title>{entry ? "Upravit zápis" : "Nový zápis"}</Modal.Title></Modal.Header>
         <Modal.Body>
           {error && <Alert variant="danger">{describeError(error)}</Alert>}
-          <Form.Group className="mb-3">
+          <Form.Group className="mb-3" controlId="entry-hodnoceni">
             <Form.Label>Hodnocení *</Form.Label>
             <Form.Select value={form.hodnoceni} onChange={(e) => setForm({ ...form, hodnoceni: e.target.value })}>
               {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{"★".repeat(n)} ({n})</option>)}
             </Form.Select>
           </Form.Group>
-          <Form.Group className="mb-3"><Form.Label>Datum</Form.Label><Form.Control type="date" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></Form.Group>
-          <Form.Group><Form.Label>Poznámka</Form.Label><Form.Control as="textarea" rows={3} value={form.poznamka} onChange={(e) => setForm({ ...form, poznamka: e.target.value })} /></Form.Group>
+          <Form.Group className="mb-3" controlId="entry-datum"><Form.Label>Datum</Form.Label><Form.Control type="date" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></Form.Group>
+          <Form.Group controlId="entry-poznamka"><Form.Label>Poznámka</Form.Label><Form.Control as="textarea" rows={3} value={form.poznamka} onChange={(e) => setForm({ ...form, poznamka: e.target.value })} /></Form.Group>
         </Modal.Body>
         <Modal.Footer>
           <Button variant="outline-secondary" onClick={onClose}>Zrušit</Button>
