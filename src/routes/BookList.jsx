@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Badge, Button, Card, Col, Form, Row, ToggleButton, ButtonGroup } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { api } from "../api.js";
 import Async from "../components/Async.jsx";
 import BookCover from "../components/BookCover.jsx";
@@ -10,8 +10,17 @@ import { useAsync } from "../useAsync.js";
 const ALL = "";
 
 export default function BookList() {
-  const [stav, setStav] = useState(ALL);
-  const [sortKey, setSortKey] = useState("newest");
+  const [params, setParams] = useSearchParams();
+  const { search } = useLocation();
+  const stav = params.get("stav") ?? ALL;
+  const sortKey = SORTS[params.get("sort")] ? params.get("sort") : "newest";
+  const updateParam = (name, value, fallback) => setParams((prev) => {
+    const next = new URLSearchParams(prev);
+    if (value === fallback) next.delete(name); else next.set(name, value);
+    return next;
+  }, { replace: true });
+  const setStav = (value) => updateParam("stav", value, ALL);
+  const setSortKey = (value) => updateParam("sort", value, "newest");
   const { status, data, error, reload } = useAsync(api.bookList);
   const books = data?.itemList ?? [];
   const counts = useMemo(() => Object.fromEntries(Object.keys(STATES).map((key) => [key, books.filter((b) => b.stav === key).length])), [books]);
@@ -45,7 +54,7 @@ export default function BookList() {
         <Row xs={1} md={2} lg={3} className="g-3">
           {visible.map((book) => (
             <Col key={book.id}>
-              <Card as={Link} to={`/kniha/${book.id}`} className="h-100 text-decoration-none">
+              <Card as={Link} to={`/kniha/${book.id}`} state={{ listSearch: search }} className="h-100 text-decoration-none">
                 <Card.Body className="d-flex gap-3">
                   <BookCover book={book} height={96} />
                   <div>

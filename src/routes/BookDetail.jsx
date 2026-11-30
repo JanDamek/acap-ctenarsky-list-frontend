@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { Alert, Badge, Button, ListGroup } from "react-bootstrap";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import BookCover from "../components/BookCover.jsx";
 import { describeError, isNotFound } from "../errors.js";
 import { api } from "../api.js";
@@ -12,6 +12,7 @@ import { useAsync } from "../useAsync.js";
 export default function BookDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const listPath = `/${useLocation().state?.listSearch ?? ""}`;
   const loader = useCallback(() => api.bookGet(id), [id]);
   const { status, data: book, error, reload } = useAsync(loader);
   const [modal, setModal] = useState(null);
@@ -29,7 +30,7 @@ export default function BookDetail() {
   const removeBook = () => attempt(async () => {
     if (!confirm("Opravdu smazat knihu i se všemi zápisy?")) return;
     await api.bookDelete(id);
-    navigate("/");
+    navigate(listPath);
   });
   const removeEntry = (entryId) => attempt(async () => {
     await api.entryDelete(entryId);
@@ -37,13 +38,14 @@ export default function BookDetail() {
   });
 
   if (status === "error" && isNotFound(error)) {
-    return <Alert variant="warning">Kniha nenalezena. <Link to="/">Zpět na seznam knih</Link></Alert>;
+    return <Alert variant="warning">Kniha nenalezena. <Link to={listPath}>Zpět na seznam knih</Link></Alert>;
   }
 
   return (
     <Async status={status} error={error} onRetry={reload}>
       {book && (
         <>
+          <Button as={Link} to={listPath} variant="outline-secondary" size="sm" className="mb-3">← Zpět na seznam</Button>
           {actionError && <Alert variant="danger">{describeError(actionError)}</Alert>}
           <div className="d-flex justify-content-between align-items-start mb-3">
             <BookCover book={book} height={160} />
