@@ -1,5 +1,7 @@
 # Čtenářský list – frontend (ACAP Úkol 4)
 
+Aplikace běží na https://architektura-cloudovych-aplikaci.damek-soft.eu/ (frontend v Kubernetes, API `/book/*` a `/entry/*` na stejné adrese). Backend: https://github.com/JanDamek/acap-ctenarsky-list-backend
+
 React 19 SPA (Vite, react-bootstrap, react-router). Talks to the backend commands `book/*` and `entry/*` (see backend repo `acap-ctenarsky-list-backend`).
 
 Dev: `npm install && npm run dev` (proxies `/book`, `/entry` to `localhost:3000`). Build: `npm run build`.
