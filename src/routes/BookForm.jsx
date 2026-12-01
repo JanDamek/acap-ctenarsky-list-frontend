@@ -4,15 +4,16 @@ import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../api.js";
 import { describeError } from "../errors.js";
 import { GENRES, STATES } from "../constants.js";
+import { TEXTS } from "../texts.js";
 
-const EMPTY = { nazev: "", autor: "", isbn: "", rok: "", popis: "", obalkaUrl: "", stav: "chci_precist", zanr: "" };
-const OPTIONAL_KEYS = ["isbn", "rok", "popis", "obalkaUrl", "zanr"];
-const LOOKUP_KEYS = ["nazev", "autor", "rok", "popis", "obalkaUrl"];
+const EMPTY = { title: "", author: "", isbn: "", year: "", description: "", coverUrl: "", state: "want_to_read", genre: "" };
+const OPTIONAL_KEYS = ["isbn", "year", "description", "coverUrl", "genre"];
+const LOOKUP_KEYS = ["title", "author", "year", "description", "coverUrl"];
 
 const toDtoIn = (form, isEdit) => Object.fromEntries(
   Object.entries(form)
     .filter(([key, value]) => value !== "" || (isEdit && OPTIONAL_KEYS.includes(key)))
-    .map(([key, value]) => [key, value === "" ? null : key === "rok" ? Number(value) : typeof value === "string" ? value.trim() : value]),
+    .map(([key, value]) => [key, value === "" ? null : key === "year" ? Number(value) : typeof value === "string" ? value.trim() : value]),
 );
 
 export default function BookForm() {
@@ -31,7 +32,7 @@ export default function BookForm() {
     e.preventDefault();
     try {
       const book = id ? await api.bookUpdate({ ...toDtoIn(form, true), id }) : await api.bookCreate(toDtoIn(form, false));
-      navigate(`/kniha/${book.id ?? id}`);
+      navigate(`/books/${book.id ?? id}`);
     } catch (err) {
       setError(err);
     }
@@ -42,7 +43,7 @@ export default function BookForm() {
     try {
       const found = await api.bookLookupIsbn(form.isbn.trim());
       setForm({ ...form, ...Object.fromEntries(LOOKUP_KEYS.filter((key) => found[key] !== undefined).map((key) => [key, String(found[key])])) });
-      setLookupMessage("Údaje byly předvyplněny podle ISBN, zkontrolujte je a uložte.");
+      setLookupMessage(TEXTS.form.lookupDone);
     } catch (err) {
       setError(err);
     }
@@ -50,36 +51,36 @@ export default function BookForm() {
 
   return (
     <Form onSubmit={submit} style={{ maxWidth: 560 }}>
-      <h1 className="h3">{id ? "Upravit knihu" : "Přidat knihu"}</h1>
+      <h1 className="h3">{id ? TEXTS.form.edit : TEXTS.form.create}</h1>
       {error && <Alert variant="danger">{describeError(error)}</Alert>}
       {lookupMessage && <Alert variant="success">{lookupMessage}</Alert>}
       <Form.Group className="mb-3" controlId="book-isbn">
-        <Form.Label>ISBN</Form.Label>
+        <Form.Label>{TEXTS.form.isbn}</Form.Label>
         <InputGroup>
           <Form.Control value={form.isbn} onChange={set("isbn")} />
-          <Button variant="outline-secondary" disabled={!form.isbn.trim()} onClick={lookup}>Načíst podle ISBN</Button>
+          <Button variant="outline-secondary" disabled={!form.isbn.trim()} onClick={lookup}>{TEXTS.form.lookup}</Button>
         </InputGroup>
       </Form.Group>
-      <Form.Group className="mb-3" controlId="book-nazev"><Form.Label>Název *</Form.Label><Form.Control required value={form.nazev} onChange={set("nazev")} /></Form.Group>
-      <Form.Group className="mb-3" controlId="book-autor"><Form.Label>Autor *</Form.Label><Form.Control required value={form.autor} onChange={set("autor")} /></Form.Group>
-      <Form.Group className="mb-3" controlId="book-rok"><Form.Label>Rok vydání</Form.Label><Form.Control type="number" value={form.rok} onChange={set("rok")} /></Form.Group>
-      <Form.Group className="mb-3" controlId="book-popis"><Form.Label>Popis</Form.Label><Form.Control as="textarea" rows={3} value={form.popis} onChange={set("popis")} /></Form.Group>
-      <Form.Group className="mb-3" controlId="book-obalkaUrl"><Form.Label>Odkaz na obálku</Form.Label><Form.Control type="url" value={form.obalkaUrl} onChange={set("obalkaUrl")} /></Form.Group>
-      <Form.Group className="mb-3" controlId="book-stav">
-        <Form.Label>Stav</Form.Label>
-        <Form.Select value={form.stav} onChange={set("stav")}>
+      <Form.Group className="mb-3" controlId="book-title"><Form.Label>{TEXTS.form.title}</Form.Label><Form.Control required value={form.title} onChange={set("title")} /></Form.Group>
+      <Form.Group className="mb-3" controlId="book-author"><Form.Label>{TEXTS.form.author}</Form.Label><Form.Control required value={form.author} onChange={set("author")} /></Form.Group>
+      <Form.Group className="mb-3" controlId="book-year"><Form.Label>{TEXTS.form.year}</Form.Label><Form.Control type="number" value={form.year} onChange={set("year")} /></Form.Group>
+      <Form.Group className="mb-3" controlId="book-description"><Form.Label>{TEXTS.form.description}</Form.Label><Form.Control as="textarea" rows={3} value={form.description} onChange={set("description")} /></Form.Group>
+      <Form.Group className="mb-3" controlId="book-coverUrl"><Form.Label>{TEXTS.form.coverUrl}</Form.Label><Form.Control type="url" value={form.coverUrl} onChange={set("coverUrl")} /></Form.Group>
+      <Form.Group className="mb-3" controlId="book-state">
+        <Form.Label>{TEXTS.form.state}</Form.Label>
+        <Form.Select value={form.state} onChange={set("state")}>
           {Object.entries(STATES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </Form.Select>
       </Form.Group>
-      <Form.Group className="mb-3" controlId="book-zanr">
-        <Form.Label>Žánr</Form.Label>
-        <Form.Select value={form.zanr} onChange={set("zanr")}>
-          <option value="">Neuvedeno</option>
+      <Form.Group className="mb-3" controlId="book-genre">
+        <Form.Label>{TEXTS.form.genre}</Form.Label>
+        <Form.Select value={form.genre} onChange={set("genre")}>
+          <option value="">{TEXTS.form.genreNone}</option>
           {Object.entries(GENRES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </Form.Select>
       </Form.Group>
-      <Button type="submit" className="me-2">Uložit</Button>
-      <Button variant="outline-secondary" onClick={() => navigate(-1)}>Zrušit</Button>
+      <Button type="submit" className="me-2">{TEXTS.save}</Button>
+      <Button variant="outline-secondary" onClick={() => navigate(-1)}>{TEXTS.cancel}</Button>
     </Form>
   );
 }

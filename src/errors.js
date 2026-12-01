@@ -10,8 +10,8 @@ const MESSAGES = {
 };
 
 const FIELD_LABELS = {
-  nazev: "Název", autor: "Autor", isbn: "ISBN", rok: "Rok vydání", popis: "Popis", obalkaUrl: "Odkaz na obálku",
-  stav: "Stav", zanr: "Žánr", hodnoceni: "Hodnocení", datum: "Datum (existující datum, ne v budoucnosti)", poznamka: "Poznámka", id: "Identifikátor", knihaId: "Kniha",
+  title: "Název", author: "Autor", isbn: "ISBN", year: "Rok vydání", description: "Popis", coverUrl: "Odkaz na obálku",
+  state: "Stav", genre: "Žánr", rating: "Hodnocení", date: "Datum (existující datum, ne v budoucnosti)", note: "Poznámka", id: "Identifikátor", bookId: "Kniha",
 };
 
 const invalidFields = (params = {}) =>

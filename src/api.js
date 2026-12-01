@@ -16,7 +16,7 @@ async function call(method, command, dtoIn = {}) {
 }
 
 export const api = {
-  bookList: (stav) => call("GET", "book/list", stav ? { stav } : {}),
+  bookList: (state) => call("GET", "book/list", state ? { state } : {}),
   bookGet: (id) => call("GET", "book/get", { id }),
   bookLookupIsbn: (isbn) => call("GET", "book/lookupIsbn", { isbn }),
   bookCreate: (dtoIn) => call("POST", "book/create", dtoIn),
