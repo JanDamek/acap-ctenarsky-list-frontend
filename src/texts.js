@@ -19,8 +19,8 @@ export const TEXTS = {
     add: "Add entry",
     heading: "Entries",
     none: "No entries yet, add the first one.",
-    countOfBook: (count) => `from ${count} entries`,
-    countInList: (count) => `(${count} entries)`,
+    countOfBook: (count) => `Entries: ${count}`,
+    countInList: (count) => `(Entries: ${count})`,
   },
   detail: {
     confirmRemove: "Really delete the book and all its entries?",
