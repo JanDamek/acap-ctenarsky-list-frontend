@@ -19,8 +19,8 @@ export const TEXTS = {
     add: "Přidat zápis",
     heading: "Zápisy",
     none: "Zatím žádný zápis, přidejte první.",
-    countOfBook: (count) => `ze ${count} zápisů`,
-    countInList: (count) => `(${count} zápisů)`,
+    countOfBook: (count) => `Zápisů: ${count}`,
+    countInList: (count) => `(Zápisů: ${count})`,
   },
   detail: {
     confirmRemove: "Opravdu smazat knihu i se všemi zápisy?",
