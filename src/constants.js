@@ -1,20 +1,20 @@
-export const STATES = { want_to_read: "Want to read", reading: "Reading", read: "Read" };
+export const STATES = { want_to_read: "Chci přečíst", reading: "Čtu", read: "Přečteno" };
 export const GENRES = {
-  fiction: "Fiction", fantasy: "Fantasy", scifi: "Sci-fi", crime: "Crime", thriller: "Thriller", horror: "Horror",
-  romance: "Romance", historical: "Historical novel", biography: "Biography", nonfiction: "Non-fiction", children: "Children",
-  poetry: "Poetry", humor: "Humor", other: "Other",
+  fiction: "Beletrie", fantasy: "Fantasy", scifi: "Sci-fi", crime: "Detektivka", thriller: "Thriller", horror: "Horor",
+  romance: "Romance", historical: "Historický román", biography: "Biografie", nonfiction: "Naučná", children: "Pro děti",
+  poetry: "Poezie", humor: "Humor", other: "Jiné",
 };
 export const stars = (n) => (n == null ? "–" : "★".repeat(Math.round(n)) + "☆".repeat(5 - Math.round(n)));
 
-const byText = (key) => (a, b) => (a[key] ?? "").localeCompare(b[key] ?? "", "en");
+const byText = (key) => (a, b) => (a[key] ?? "").localeCompare(b[key] ?? "", "cs");
 const byNumberDesc = (key) => (a, b) => (b[key] ?? -1) - (a[key] ?? -1);
 
 export const SORTS = {
-  newest: { label: "Recently added", compare: () => 0, reversed: true },
-  title: { label: "Title (A–Z)", compare: byText("title") },
-  author: { label: "Author (A–Z)", compare: byText("author") },
-  rating: { label: "Rating (best first)", compare: byNumberDesc("averageRating") },
-  entries: { label: "Number of entries (most first)", compare: byNumberDesc("entryCount") },
+  newest: { label: "Naposledy přidané", compare: () => 0, reversed: true },
+  title: { label: "Název (A–Z)", compare: byText("title") },
+  author: { label: "Autor (A–Z)", compare: byText("author") },
+  rating: { label: "Hodnocení (nejlepší první)", compare: byNumberDesc("averageRating") },
+  entries: { label: "Počet zápisů (nejvíc první)", compare: byNumberDesc("entryCount") },
 };
 
 export const sortBooks = (books, sortKey) => {
