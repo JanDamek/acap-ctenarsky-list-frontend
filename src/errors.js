@@ -1,17 +1,17 @@
 const MESSAGES = {
-  bookNotFound: "Kniha už neexistuje.",
-  entryNotFound: "Zápis už neexistuje.",
-  isbnNotFound: "Knihu se zadaným ISBN se nepodařilo najít v žádném katalogu, vyplňte údaje ručně.",
-  isbnServiceUnavailable: "Katalogy knih jsou teď nedostupné (například vyčerpaný limit dotazů), zkuste to později nebo vyplňte údaje ručně.",
-  invalidDtoIn: "Formulář obsahuje neplatné údaje.",
-  networkError: "Server není dostupný, zkuste to znovu.",
-  unexpectedError: "Došlo k neočekávané chybě.",
-  invalidJson: "Požadavek má neplatný formát.",
+  bookNotFound: "The book no longer exists.",
+  entryNotFound: "The entry no longer exists.",
+  isbnNotFound: "The book with the given ISBN was not found in any catalogue, fill in the data manually.",
+  isbnServiceUnavailable: "The book catalogues are unavailable now (for example the request limit is exhausted), try again later or fill in the data manually.",
+  invalidDtoIn: "The form contains invalid data.",
+  networkError: "The server is not reachable, try again.",
+  unexpectedError: "An unexpected error occurred.",
+  invalidJson: "The request has an invalid format.",
 };
 
 const FIELD_LABELS = {
-  title: "Název", author: "Autor", isbn: "ISBN", year: "Rok vydání", description: "Popis", coverUrl: "Odkaz na obálku",
-  state: "Stav", genre: "Žánr", rating: "Hodnocení", date: "Datum (existující datum, ne v budoucnosti)", note: "Poznámka", id: "Identifikátor", bookId: "Kniha",
+  title: "Title", author: "Author", isbn: "ISBN", year: "Year of publication", description: "Description", coverUrl: "Cover URL",
+  state: "State", genre: "Genre", rating: "Rating", date: "Date (an existing date, not in the future)", note: "Note", id: "Identifier", bookId: "Book",
 };
 
 const invalidFields = (params = {}) =>
@@ -26,6 +26,6 @@ export const isNotFound = (error) => ["bookNotFound", "entryNotFound"].includes(
 export function describeError(error) {
   const key = errorKey(error);
   const fields = invalidFields(error?.params);
-  const base = MESSAGES[key] ?? error?.message ?? "Došlo k neočekávané chybě.";
-  return fields.length ? `${base} Zkontrolujte: ${fields.join(", ")}.` : base;
+  const base = MESSAGES[key] ?? error?.message ?? MESSAGES.unexpectedError;
+  return fields.length ? `${base} Check: ${fields.join(", ")}.` : base;
 }

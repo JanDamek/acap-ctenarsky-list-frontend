@@ -2,7 +2,7 @@
 
 The application runs at https://architektura-cloudovych-aplikaci.damek-soft.eu/ (frontend in Kubernetes, the API `/book/*` and `/entry/*` on the same address). Backend: https://github.com/JanDamek/acap-ctenarsky-list-backend
 
-React 19 SPA (Vite, react-bootstrap, react-router). Talks to the backend commands `book/*` and `entry/*` (see the backend repository). The UI texts are in Czech and are kept in one place: `src/texts.js`, `src/constants.js` (states, genres, sorting) and `src/errors.js` (error messages, field labels).
+React 19 SPA (Vite, react-bootstrap, react-router). Talks to the backend commands `book/*` and `entry/*` (see the backend repository). All UI texts are in English and are kept in one place: `src/texts.js`, `src/constants.js` (states, genres, sorting) and `src/errors.js` (error messages, field labels).
 
 Dev: `npm install && npm run dev` (proxies `/book/*`, `/entry/*` to `localhost:3000`). Build: `npm run build`.
 
