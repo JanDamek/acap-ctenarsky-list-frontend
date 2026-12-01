@@ -1,30 +1,30 @@
 apiVersion: apps/v1
 kind: Deployment
-metadata: {name: ctenarsky-list-frontend, namespace: architektura-cloudovych-aplikaci}
+metadata: {name: reader-list-frontend, namespace: architektura-cloudovych-aplikaci}
 spec:
   replicas: 1
-  selector: {matchLabels: {app: ctenarsky-list-frontend}}
+  selector: {matchLabels: {app: reader-list-frontend}}
   template:
-    metadata: {labels: {app: ctenarsky-list-frontend}}
+    metadata: {labels: {app: reader-list-frontend}}
     spec:
       containers:
         - name: frontend
-          image: registry.damek-soft.eu/jandamek/ctenarsky-list-frontend:latest
+          image: registry.damek-soft.eu/jandamek/reader-list-frontend:latest
           imagePullPolicy: Always
           ports: [{containerPort: 8080}]
           resources: {requests: {cpu: 20m, memory: 32Mi}, limits: {cpu: 200m, memory: 128Mi}}
 ---
 apiVersion: v1
 kind: Service
-metadata: {name: ctenarsky-list-frontend, namespace: architektura-cloudovych-aplikaci}
+metadata: {name: reader-list-frontend, namespace: architektura-cloudovych-aplikaci}
 spec:
-  selector: {app: ctenarsky-list-frontend}
+  selector: {app: reader-list-frontend}
   ports: [{port: 80, targetPort: 8080}]
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: ctenarsky-list-frontend-public
+  name: reader-list-frontend-public
   namespace: architektura-cloudovych-aplikaci
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
@@ -37,12 +37,12 @@ spec:
     - host: architektura-cloudovych-aplikaci.damek-soft.eu
       http:
         paths:
-          - {path: /, pathType: Prefix, backend: {service: {name: ctenarsky-list-frontend, port: {number: 80}}}}
+          - {path: /, pathType: Prefix, backend: {service: {name: reader-list-frontend, port: {number: 80}}}}
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: ctenarsky-list-frontend-public
+  name: reader-list-frontend-public
   namespace: architektura-cloudovych-aplikaci
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
@@ -55,4 +55,4 @@ spec:
     - host: architektura-cloudovych-aplikaci.damek-soft.eu
       http:
         paths:
-          - {path: /, pathType: Prefix, backend: {service: {name: ctenarsky-list-frontend, port: {number: 80}}}}
+          - {path: /, pathType: Prefix, backend: {service: {name: reader-list-frontend, port: {number: 80}}}}
